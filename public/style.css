@@ -40,6 +40,7 @@
   :where(h1, h2, h3, h4, h5, h6) {
     font-kerning: normal;
     font-feature-settings: 'palt';
+    text-wrap: balance;
   }
 
   :where(ul, ol) {
@@ -51,6 +52,9 @@
     padding-block: 0.2rem;
     padding-inline: 0.4rem;
     overflow-x: auto;
+  }
+
+  :where(pre, code) {
     font-family: monospace;
     text-autospace: no-autospace;
     text-spacing-trim: space-all;
@@ -70,6 +74,10 @@
 
   :where(time) {
     display: block;
+    text-autospace: no-autospace;
+  }
+
+  :where(input:not([type='button' i], [type='submit' i], [type='reset' i]), textarea, [contenteditable]) {
     text-autospace: no-autospace;
   }
 }
@@ -114,6 +122,8 @@ h6 {
   color: var(--text);
   margin-block-start: 2.4rem;
   margin-block-end: 1rem;
+  word-break: auto-phrase;
+  text-box: trim-both text;
 }
 
 p {
@@ -162,6 +172,10 @@ body {
     margin-block: 3rem;
   }
 
+  > header > nav {
+    text-box: trim-both text;
+  }
+
   > header > nav > a {
     font-size: 2rem;
     font-weight: bold;
@@ -169,10 +183,12 @@ body {
 
   > main > section > ol > li {
     margin-block-start: 3rem;
+    text-wrap: balance;
   }
 
   > main > section > ol > li > a {
     font-size: 1.4rem;
+    word-break: auto-phrase;
   }
 
   > main > article {
@@ -198,6 +214,10 @@ body {
 article {
   > time + h1 {
     margin-block-start: 0;
+
+    @supports (text-box: trim-both text) {
+      margin-block-start: 0.5rem;
+    }
   }
 
   h1 {
@@ -234,6 +254,8 @@ article {
     color: var(--sub-text);
     font-size: small;
     text-align: center;
+    text-wrap: balance;
+    word-break: auto-phrase;
   }
 
   blockquote {
